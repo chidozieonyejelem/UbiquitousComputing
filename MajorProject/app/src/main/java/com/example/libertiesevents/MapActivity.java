@@ -54,8 +54,8 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
             @Override
             public void onDataChange(DataSnapshot dataSnapshot) {
                 map.clear();
-                for (DataSnapshot child : dataSnapshot.getChildren()) {
-                    Event event = child.getValue(Event.class);
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    Event event = snapshot.getValue(Event.class);
                     map.addMarker(new MarkerOptions()
                             .position(new LatLng(event.location.coordinates.lat, event.location.coordinates.lng))
                             .title(event.title)

@@ -3,6 +3,7 @@ package com.example.libertiesevents;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -65,6 +66,20 @@ public class EventDetailActivity extends AppCompatActivity {
             public void onCancelled(DatabaseError databaseError) {
             }
         });
+
+        FirebaseDatabase.getInstance().getReference("surveys").child(eventId).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                if (dataSnapshot.exists()) {
+                    Button buttonGiveFeedback = findViewById(R.id.buttonGiveFeedback);
+                    buttonGiveFeedback.setVisibility(View.VISIBLE);
+                }
+            }
+
+            @Override
+            public void onCancelled(DatabaseError databaseError) {
+            }
+        });
     }
 
     private String formatDateTime(String start) {
@@ -76,6 +91,12 @@ public class EventDetailActivity extends AppCompatActivity {
         } catch (Exception e) {
             return start;
         }
+    }
+
+    public void onGiveFeedbackClick(View view) {
+        Intent intent = new Intent(this, SurveyActivity.class);
+        intent.putExtra("event_id", eventId);
+        startActivity(intent);
     }
 
     public void onSubscribeClick(View view) {

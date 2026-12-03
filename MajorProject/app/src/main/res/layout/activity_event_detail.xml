@@ -44,6 +44,14 @@
             android:onClick="onSubscribeClick"
             android:text="Subscribe" />
 
+        <Button
+            android:id="@+id/buttonGiveFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="onGiveFeedbackClick"
+            android:text="Give Feedback"
+            android:visibility="gone" />
+
     </LinearLayout>
 
 </ScrollView>

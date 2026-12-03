@@ -63,8 +63,8 @@ public class EventsActivity extends AppCompatActivity {
             @Override
             public void onDataChange(DataSnapshot dataSnapshot) {
                 events.clear();
-                for (DataSnapshot child : dataSnapshot.getChildren()) {
-                    Event event = child.getValue(Event.class);
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    Event event = snapshot.getValue(Event.class);
                     events.add(event);
                 }
                 showEvents(events);
